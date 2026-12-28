@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ContaCerta: ferramentas online gratuitas para calcular porcentagem, médias, descontos, regra de três, conversões e muito mais.">
+<meta name="theme-color" content="#2457e6">
+<title>ContaCerta — Ferramentas gratuitas para o dia a dia</title>
+<style>
+:root{--blue:#2457e6;--blue2:#1744c5;--navy:#14213d;--muted:#68758c;--line:#e6ebf3;--bg:#f6f8fc;--white:#fff;--green:#07845e;--shadow:0 12px 35px rgba(20,40,80,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.28rem;font-weight:850;letter-spacing:-.05em;color:var(--navy)}.logo-mark{height:36px;width:36px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 5px 12px #2457e633}
+.navlinks{display:flex;gap:25px;color:#526078;font-size:.9rem;font-weight:650}.navlinks a:hover{color:var(--blue)}
+.hero{padding:64px 0 48px;background:radial-gradient(ellipse at 50% -20%,#dce7ff 0,transparent 62%),linear-gradient(#fff,#f6f8fc);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce6ff;background:#f0f5ff;color:var(--blue);border-radius:999px;padding:7px 12px;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);letter-spacing:-.065em;line-height:1.03;margin:19px 0 16px}.hero p{font-size:1.08rem;line-height:1.7;color:var(--muted);max-width:660px;margin:0 auto}
+.searchbox{max-width:620px;margin:28px auto 0;position:relative}.searchbox input{width:100%;height:58px;border:1px solid #dce3ef;border-radius:15px;background:#fff;padding:0 52px 0 18px;font-size:1rem;box-shadow:var(--shadow);outline:none}.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2457e61a}.search-icon{position:absolute;right:19px;top:17px;color:#8190a8}
+.quick{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}.chip{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 12px;font-size:.82rem;color:#5d6a80;cursor:pointer}.chip:hover,.chip.active{background:#eaf0ff;color:var(--blue);border-color:#cbd9ff}
+main{padding:34px 0 75px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:5px 0 20px}.section-head h2{font-size:1.55rem;letter-spacing:-.04em;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:.92rem}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tool{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 5px 20px #15264a08;transition:.18s;scroll-margin-top:95px}.tool:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d2ddf2}
+.tooltop{display:flex;align-items:center;gap:12px}.ico{width:42px;height:42px;display:grid;place-items:center;background:#edf3ff;color:var(--blue);border-radius:13px;font-weight:850;font-size:1.15rem}.tool h3{font-size:1.02rem;margin:0;letter-spacing:-.02em}.tag{margin-left:auto;font-size:.68rem;color:#63718a;background:#f1f4f8;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.tool p{color:var(--muted);font-size:.86rem;line-height:1.5;margin:13px 0 15px;min-height:39px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field.full{grid-column:1/-1}label{display:block;font-size:.78rem;font-weight:700;color:#47556c;margin:0 0 6px}
+input,select{font:inherit} .field input,.field select{width:100%;height:42px;border:1px solid #dce3ed;border-radius:10px;padding:0 11px;background:#fff;color:var(--navy);outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457e617}
+.action{width:100%;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:11px 14px;margin-top:13px;font-weight:750;cursor:pointer}.action:hover{background:var(--blue2)}
+.result{margin-top:11px;padding:10px 12px;background:#f3f6fb;border:1px solid #edf0f5;border-radius:10px;min-height:41px;font-size:.86rem;color:#59677e;line-height:1.45}.result strong{color:var(--green);font-size:1rem}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed #d5deeb;border-radius:16px}
+.info{margin-top:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.info-card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.info-card h2{font-size:1.25rem;margin:0 0 12px;letter-spacing:-.03em}.info-card p,.info-card li{color:var(--muted);font-size:.91rem;line-height:1.7}.info-card ul{padding-left:20px;margin:8px 0}
+.faq{margin-top:42px}.faq h2{font-size:1.5rem;letter-spacing:-.04em}.faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}.faq details p{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:0}
+footer{background:#111f3a;color:#dbe4f5;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#aab8d0}
+.notice{font-size:.78rem;color:#8793a7;margin-top:18px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{width:min(100% - 28px,1120px)}.nav{height:64px}.navlinks{gap:13px;font-size:.8rem}.navlinks a:nth-child(2){display:none}.hero{padding:47px 0 36px}.tools{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.info{grid-template-columns:1fr}.tool p{min-height:0}.foot{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#" aria-label="ContaCerta página inicial"><span class="logo-mark">C</span>ContaCerta</a>
+<nav class="navlinks"><a href="#ferramentas">Ferramentas</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">✦ Ferramentas gratuitas e online</span>
+<h1>Seus cálculos,<br>sem complicação.</h1>
+<p>Encontre ferramentas simples para estudar, organizar suas contas e resolver cálculos do dia a dia. Tudo gratuito e direto no navegador.</p>
+<div class="searchbox"><input id="search" type="search" placeholder="O que você precisa calcular?" aria-label="Buscar ferramenta"><span class="search-icon">⌕</span></div>
+<div class="quick"><button class="chip active" data-filter="Todas">Todas</button><button class="chip" data-filter="Matemática">Matemática</button><button class="chip" data-filter="Dinheiro">Dinheiro</button><button class="chip" data-filter="Tempo">Tempo</button><button class="chip" data-filter="Conversões">Conversões</button><button class="chip" data-filter="Estudos">Estudos</button></div>
+</div></section>
+<main class="wrap">
+<div class="section-head" id="ferramentas"><div><h2>Encontre sua ferramenta</h2><p id="count">15 ferramentas para facilitar sua rotina.</p></div></div>
+<section class="tools" id="toolGrid">
+<article class="tool" data-name="calculadora porcentagem percentual" data-category="Matemática Dinheiro">
+<div class="tooltop"><span class="ico">%</span><h3>Porcentagem</h3><span class="tag">Matemática</span></div><p>Descubra quanto representa uma porcentagem de qualquer valor.</p>
+<div class="fields"><div class="field"><label for="pct">Porcentagem (%)</label><input id="pct" type="number" placeholder="Ex.: 15"></div><div class="field"><label for="pctv">Valor</label><input id="pctv" type="number" placeholder="Ex.: 200"></div></div><button class="action" onclick="percent()">Calcular</button><div class="result" id="rpct" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="média escolar aritmética notas" data-category="Matemática Estudos">
+<div class="tooltop"><span class="ico">∑</span><h3>Média simples</h3><span class="tag">Estudos</span></div><p>Calcule a média de notas ou de uma lista de números.</p>
+<div class="fields"><div class="field full"><label for="avg">Números separados por vírgula</label><input id="avg" placeholder="Ex.: 7,5; 8; 9"></div></div><button class="action" onclick="average()">Calcular média</button><div class="result" id="ravg" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="desconto preço promoção dinheiro" data-category="Dinheiro Matemática">
+<div class="tooltop"><span class="ico">↓</span><h3>Desconto</h3><span class="tag">Dinheiro</span></div><p>Veja o preço final e quanto você economiza em uma promoção.</p>
+<div class="fields"><div class="field"><label for="price">Preço (R$)</label><input id="price" type="number" min="0" placeholder="150"></div><div class="field"><label for="disc">Desconto (%)</label><input id="disc" type="number" min="0" max="100" placeholder="20"></div></div><button class="action" onclick="discount()">Calcular preço</button><div class="result" id="rdisc" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="regra de três proporção" data-category="Matemática Estudos">
+<div class="tooltop"><span class="ico">⅔</span><h3>Regra de três</h3><span class="tag">Matemática</span></div><p>Resolva proporções simples de forma rápida.</p>
+<div class="fields"><div class="field"><label for="ra">A</label><input id="ra" type="number" placeholder="Ex.: 2"></div><div class="field"><label for="rb">B</label><input id="rb" type="number" placeholder="Ex.: 10"></div><div class="field full"><label for="rc">C</label><input id="rc" type="number" placeholder="Ex.: 5"></div></div><button class="action" onclick="rule3()">Encontrar X</button><div class="result" id="rrule" aria-live="polite">Se A está para B, C está para X.</div></article>
+
+<article class="tool" data-name="calculadora comum operações" data-category="Matemática">
+<div class="tooltop"><span class="ico">＋</span><h3>Operações básicas</h3><span class="tag">Matemática</span></div><p>Some, subtraia, multiplique ou divida dois números.</p>
+<div class="fields"><div class="field"><label for="op1">Primeiro número</label><input id="op1" type="number" placeholder="12"></div><div class="field"><label for="op2">Segundo número</label><input id="op2" type="number" placeholder="4"></div><div class="field full"><label for="operator">Operação</label><select id="operator"><option value="+">Adição (+)</option><option value="-">Subtração (−)</option><option value="*">Multiplicação (×)</option><option value="/">Divisão (÷)</option></select></div></div><button class="action" onclick="basic()">Calcular</button><div class="result" id="rbasic" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="acréscimo aumento percentual" data-category="Dinheiro Matemática">
+<div class="tooltop"><span class="ico">↗</span><h3>Acréscimo</h3><span class="tag">Dinheiro</span></div><p>Calcule o valor depois de aplicar um aumento percentual.</p>
+<div class="fields"><div class="field"><label for="incv">Valor (R$)</label><input id="incv" type="number" placeholder="100"></div><div class="field"><label for="incp">Aumento (%)</label><input id="incp" type="number" placeholder="10"></div></div><button class="action" onclick="increase()">Calcular</button><div class="result" id="rinc" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="dividir conta pessoas restaurante" data-category="Dinheiro">
+<div class="tooltop"><span class="ico">÷</span><h3>Dividir conta</h3><span class="tag">Dinheiro</span></div><p>Descubra quanto cada pessoa deve pagar igualmente.</p>
+<div class="fields"><div class="field"><label for="bill">Total (R$)</label><input id="bill" type="number" placeholder="120"></div><div class="field"><label for="people">Pessoas</label><input id="people" type="number" min="1" step="1" placeholder="4"></div></div><button class="action" onclick="splitBill()">Dividir valor</button><div class="result" id="rbill" aria-live="polite">Seu resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="preço por unidade comparar quantidade mercado" data-category="Dinheiro">
+<div class="tooltop"><span class="ico">▤</span><h3>Preço por unidade</h3><span class="tag">Dinheiro</span></div><p>Compare o custo por unidade, quilo ou litro de um produto.</p>
+<div class="fields"><div class="field"><label for="unitprice">Preço (R$)</label><input id="unitprice" type="number" placeholder="12"></div><div class="field"><label for="quantity">Quantidade</label><input id="quantity" type="number" placeholder="3"></div></div><button class="action" onclick="unitPrice()">Calcular custo unitário</button><div class="result" id="runit" aria-live="polite">Use a mesma unidade para comparar produtos.</div></article>
+
+<article class="tool" data-name="horas minutos segundos duração tempo" data-category="Tempo">
+<div class="tooltop"><span class="ico">◷</span><h3>Conversor de tempo</h3><span class="tag">Tempo</span></div><p>Converta horas, minutos e segundos.</p>
+<div class="fields"><div class="field"><label for="timeval">Valor</label><input id="timeval" type="number" min="0" placeholder="90"></div><div class="field"><label for="timeunit">Unidade de origem</label><select id="timeunit"><option value="min">Minutos</option><option value="h">Horas</option><option value="s">Segundos</option></select></div></div><button class="action" onclick="timeConvert()">Converter</button><div class="result" id="rtime" aria-live="polite">O resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="dias entre datas calendário diferença" data-category="Tempo">
+<div class="tooltop"><span class="ico">▦</span><h3>Dias entre datas</h3><span class="tag">Tempo</span></div><p>Calcule quantos dias existem entre duas datas.</p>
+<div class="fields"><div class="field"><label for="date1">Data inicial</label><input id="date1" type="date"></div><div class="field"><label for="date2">Data final</label><input id="date2" type="date"></div></div><button class="action" onclick="dateDiff()">Calcular dias</button><div class="result" id="rdate" aria-live="polite">Selecione as duas datas.</div></article>
+
+<article class="tool" data-name="temperatura celsius fahrenheit kelvin conversor" data-category="Conversões">
+<div class="tooltop"><span class="ico">℃</span><h3>Temperatura</h3><span class="tag">Conversões</span></div><p>Converta Celsius, Fahrenheit e Kelvin.</p>
+<div class="fields"><div class="field"><label for="temp">Temperatura</label><input id="temp" type="number" placeholder="25"></div><div class="field"><label for="tempunit">Converter de</label><select id="tempunit"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select></div></div><button class="action" onclick="temperature()">Converter</button><div class="result" id="rtemp" aria-live="polite">O resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="comprimento metros centímetros quilômetros conversor" data-category="Conversões">
+<div class="tooltop"><span class="ico">↔</span><h3>Comprimento</h3><span class="tag">Conversões</span></div><p>Converta metros, centímetros e quilômetros.</p>
+<div class="fields"><div class="field"><label for="lengthv">Valor</label><input id="lengthv" type="number" placeholder="150"></div><div class="field"><label for="lengthunit">Unidade</label><select id="lengthunit"><option value="m">Metros</option><option value="cm">Centímetros</option><option value="km">Quilômetros</option></select></div></div><button class="action" onclick="lengthConvert()">Converter</button><div class="result" id="rlength" aria-live="polite">O resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="velocidade km h metros segundo conversor" data-category="Conversões">
+<div class="tooltop"><span class="ico">➤</span><h3>Velocidade</h3><span class="tag">Conversões</span></div><p>Converta quilômetros por hora e metros por segundo.</p>
+<div class="fields"><div class="field"><label for="speed">Valor</label><input id="speed" type="number" placeholder="60"></div><div class="field"><label for="speedunit">Unidade</label><select id="speedunit"><option value="kmh">km/h</option><option value="ms">m/s</option></select></div></div><button class="action" onclick="speedConvert()">Converter</button><div class="result" id="rspeed" aria-live="polite">O resultado aparecerá aqui.</div></article>
+
+<article class="tool" data-name="média ponderada pesos notas escola" data-category="Estudos Matemática">
+<div class="tooltop"><span class="ico">⚖</span><h3>Média ponderada</h3><span class="tag">Estudos</span></div><p>Calcule uma média considerando o peso de cada nota.</p>
+<div class="fields"><div class="field"><label for="gradesw">Notas</label><input id="gradesw" placeholder="7; 8; 9"></div><div class="field"><label for="weights">Pesos</label><input id="weights" placeholder="2; 3; 1"></div></div><button class="action" onclick="weighted()">Calcular média</button><div class="result" id="rweighted" aria-live="polite">Separe notas e pesos por ponto e vírgula.</div></article>
+
+<article class="tool" data-name="nota necessária passar média final escola" data-category="Estudos">
+<div class="tooltop"><span class="ico">✓</span><h3>Nota necessária</h3><span class="tag">Estudos</span></div><p>Descubra a nota que falta para atingir a média desejada.</p>
+<div class="fields"><div class="field"><label for="current">Média atual</label><input id="current" type="number" placeholder="6"></div><div class="field"><label for="target">Média desejada</label><input id="target" type="number" placeholder="7"></div><div class="field full"><label for="ngrades">Quantidade de notas já consideradas</label><input id="ngrades" type="number" min="1" step="1" placeholder="2"></div></div><button class="action" onclick="neededGrade()">Calcular nota</button><div class="result" id="rneeded" aria-live="polite">Considera notas com o mesmo peso e uma próxima avaliação.</div></article>
+</section>
+
+<section class="info" id="sobre">
+<div class="info-card"><h2>O que é o ContaCerta?</h2><p>O ContaCerta reúne calculadoras e conversores gratuitos para ajudar em tarefas cotidianas, estudos e pequenas decisões de compra. As ferramentas funcionam diretamente no navegador, sem instalação.</p><p>Nosso objetivo é tornar cálculos comuns mais simples, rápidos e fáceis de entender.</p></div>
+<div class="info-card"><h2>Como aproveitar melhor</h2><ul><li>Escolha uma ferramenta ou pesquise pelo nome.</li><li>Preencha os campos com atenção.</li><li>Clique em calcular para ver o resultado.</li><li>Confira as unidades e os valores antes de usar o resultado.</li></ul></div>
+</section>
+<section class="faq" id="duvidas"><h2>Perguntas frequentes</h2>
+<details><summary>O ContaCerta é gratuito?</summary><p>Sim. As ferramentas desta versão podem ser utilizadas gratuitamente, diretamente no navegador.</p></details>
+<details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Basta abrir o site em um navegador atualizado no celular, tablet ou computador.</p></details>
+<details><summary>Os cálculos são salvos?</summary><p>Não. Esta versão realiza os cálculos no próprio navegador e não salva os valores digitados.</p></details>
+<details><summary>Posso usar os resultados para decisões financeiras?</summary><p>As calculadoras ajudam com operações matemáticas simples. Confira os resultados e considere taxas, impostos e condições específicas antes de tomar decisões financeiras.</p></details>
+<p class="notice">As ferramentas são informativas e podem não contemplar todas as regras ou condições de situações específicas. Confira os dados inseridos e os resultados.</p>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="logo" href="#" style="color:white"><span class="logo-mark">C</span>ContaCerta</a><small>© <span id="year"></span> ContaCerta. Ferramentas gratuitas para o dia a dia.</small></div></footer>
+<script>
+const $=id=>document.getElementById(id), fmt=(n,d=2)=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:d}), brl=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function out(id,s){$(id).innerHTML=s}
+function val(id){return $(id).value.trim()}
+function num(id){return Number(val(id))}
+function valid(ids){return ids.every(id=>val(id)!==''&&Number.isFinite(num(id)))}
+function list(id){return val(id).split(/[;,]+/).map(x=>Number(x.trim().replace(',','.')))}
+function percent(){if(!valid(['pct','pctv']))return out('rpct','Preencha os dois campos.');out('rpct',`Resultado: <strong>${brl(num('pct')*num('pctv')/100)}</strong>`)}
+function average(){let a=list('avg');if(!val('avg')||a.some(x=>!Number.isFinite(x)))return out('ravg','Digite números válidos separados por vírgula ou ponto e vírgula.');out('ravg',`Média: <strong>${fmt(a.reduce((x,y)=>x+y,0)/a.length)}</strong>`)}
+function discount(){if(!valid(['price','disc']))return out('rdisc','Preencha os dois campos.');let p=num('price'),d=num('disc');if(p<0||d<0||d>100)return out('rdisc','Use preço positivo e desconto entre 0% e 100%.');out('rdisc',`Preço final: <strong>${brl(p*(1-d/100))}</strong><br>Economia: ${brl(p*d/100)}`)}
+function rule3(){if(!valid(['ra','rb','rc']))return out('rrule','Preencha A, B e C.');if(num('ra')===0)return out('rrule','A não pode ser zero.');out('rrule',`X = <strong>${fmt(num('rb')*num('rc')/num('ra'))}</strong>`)}
+function basic(){if(!valid(['op1','op2']))return out('rbasic','Preencha os dois números.');let a=num('op1'),b=num('op2'),o=$('operator').value;if(o==='/'&&b===0)return out('rbasic','Não é possível dividir por zero.');let r=o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:a/b;out('rbasic',`Resultado: <strong>${fmt(r,6)}</strong>`)}
+function increase(){if(!valid(['incv','incp']))return out('rinc','Preencha os dois campos.');let v=num('incv'),p=num('incp');if(v<0||p<0)return out('rinc','Informe valores positivos.');out('rinc',`Novo valor: <strong>${brl(v*(1+p/100))}</strong>`)}
+function splitBill(){if(!valid(['bill','people']))return out('rbill','Preencha o total e o número de pessoas.');let b=num('bill'),p=num('people');if(b<0||p<=0||!Number.isInteger(p))return out('rbill','Informe um total positivo e um número inteiro de pessoas.');out('rbill',`Cada pessoa paga: <strong>${brl(b/p)}</strong>`)}
+function unitPrice(){if(!valid(['unitprice','quantity']))return out('runit','Preencha preço e quantidade.');let p=num('unitprice'),q=num('quantity');if(p<0||q<=0)return out('runit','O preço não pode ser negativo e a quantidade deve ser maior que zero.');out('runit',`Preço por unidade: <strong>${brl(p/q)}</strong>`)}
+function timeConvert(){if(!valid(['timeval']))return out('rtime','Informe um valor válido.');let v=num('timeval');if(v<0)return out('rtime','Use um valor positivo.');let sec=v*($('timeunit').value==='h'?3600:$('timeunit').value==='min'?60:1);out('rtime',`${fmt(sec/3600)} hora(s) · ${fmt(sec/60)} minuto(s) · ${fmt(sec)} segundo(s)`)}
+function dateDiff(){if(!val('date1')||!val('date2'))return out('rdate','Selecione as duas datas.');let a=new Date(val('date1')+'T00:00:00Z'),b=new Date(val('date2')+'T00:00:00Z');let days=Math.round(Math.abs(b-a)/86400000);out('rdate',`Diferença: <strong>${days} dia(s)</strong>`)}
+function temperature(){if(!valid(['temp']))return out('rtemp','Informe uma temperatura.');let v=num('temp'),u=$('tempunit').value,c=u==='C'?v:u==='F'?(v-32)*5/9:v-273.15;if(u==='K'&&v<0)return out('rtemp','Kelvin não pode ser negativo.');let f=c*9/5+32,k=c+273.15;out('rtemp',`Celsius: <strong>${fmt(c)} °C</strong><br>Fahrenheit: ${fmt(f)} °F · Kelvin: ${fmt(k)} K`)}
+function lengthConvert(){if(!valid(['lengthv']))return out('rlength','Informe um valor.');let v=num('lengthv'),u=$('lengthunit').value;if(v<0)return out('rlength','Use um valor positivo.');let m=u==='cm'?v/100:u==='km'?v*1000:v;out('rlength',`Metros: <strong>${fmt(m,4)} m</strong><br>Centímetros: ${fmt(m*100,4)} cm · Quilômetros: ${fmt(m/1000,6)} km`)}
+function speedConvert(){if(!valid(['speed']))return out('rspeed','Informe um valor.');let v=num('speed');if(v<0)return out('rspeed','Use um valor positivo.');let kmh=$('speedunit').value==='ms'?v*3.6:v,ms=kmh/3.6;out('rspeed',`<strong>${fmt(kmh)} km/h</strong> · ${fmt(ms)} m/s`)}
+function weighted(){let g=list('gradesw'),w=list('weights');if(!val('gradesw')||!val('weights')||g.some(x=>!Number.isFinite(x))||w.some(x=>!Number.isFinite(x))||g.length!==w.length)return out('rweighted','Informe a mesma quantidade de notas e pesos válidos.');if(w.some(x=>x<0)||w.reduce((a,b)=>a+b,0)===0)return out('rweighted','Os pesos devem ser positivos e sua soma maior que zero.');let total=g.reduce((s,x,i)=>s+x*w[i],0),tw=w.reduce((a,b)=>a+b,0);out('rweighted',`Média ponderada: <strong>${fmt(total/tw)}</strong>`)}
+function neededGrade(){if(!valid(['current','target','ngrades']))return out('rneeded','Preencha todos os campos.');let c=num('current'),t=num('target'),n=num('ngrades');if(n<=0||!Number.isInteger(n))return out('rneeded','A quantidade de notas deve ser um inteiro positivo.');let need=t*(n+1)-c*n;if(need<=0)return out('rneeded',`Você já atingiu a média desejada. Próxima nota necessária: <strong>0</strong> ou superior.`);out('rneeded',`Nota necessária na próxima avaliação: <strong>${fmt(need)}</strong>`)}
+const search=$('search'),cards=[...document.querySelectorAll('.tool')];let category='Todas';
+function filter(){let q=search.value.toLocaleLowerCase('pt-BR').trim(),shown=0;cards.forEach(c=>{let ok=(category==='Todas'||c.dataset.category.includes(category))&&(!q||c.dataset.name.toLocaleLowerCase('pt-BR').includes(q)||c.innerText.toLocaleLowerCase('pt-BR').includes(q));c.hidden=!ok;if(ok)shown++});$('count').textContent=`${shown} ferramenta(s) encontrada(s).`;let empty=$('empty');if(shown===0){if(!empty){empty=document.createElement('div');empty.id='empty';empty.className='empty';empty.textContent='Nenhuma ferramenta encontrada. Tente outra busca.';$('toolGrid').appendChild(empty)}}else if(empty)empty.remove()}
+search.addEventListener('input',filter);document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;filter()}));$('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
